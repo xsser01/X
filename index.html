@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocol X Elite | النسخة النهائية المتطورة</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #0a0a14 0%, #151530 50%, #0a0a1a 100%);
+  color: #00ffcc;
+  font-family: 'Exo 2', 'Segoe UI', Tahoma, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* تأثيرات الخلفية المتقدمة */
+.bg-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0, 255, 204, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 0, 102, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(0, 102, 255, 0.1) 0%, transparent 50%);
+  z-index: -2;
+  opacity: 0.5;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* شاشة الدخول المحسنة */
+.login-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 10, 20, 0.98);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(20px);
+  transition: opacity 1s ease;
+}
+
+.login-container {
+  background: rgba(10, 15, 30, 0.95);
+  padding: 70px 50px;
+  border-radius: 30px;
+  box-shadow: 
+    0 0 60px rgba(0, 255, 204, 0.6),
+    inset 0 0 20px rgba(0, 255, 204, 0.1);
+  text-align: center;
+  max-width: 550px;
+  width: 90%;
+  border: 3px solid #00ffcc;
+  animation: hologram 3s infinite alternate;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #00ffcc, #ff00cc, #00ccff, #ffcc00);
+  z-index: -1;
+  filter: blur(10px);
+  opacity: 0.5;
+  animation: borderGlow 4s infinite linear;
+}
+
+@keyframes hologram {
+  0%, 100% { transform: translateY(0); box-shadow: 0 0 60px rgba(0, 255, 204, 0.6); }
+  50% { transform: translateY(-10px); box-shadow: 0 0 80px rgba(0, 255, 204, 0.8); }
+}
+
+@keyframes borderGlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.login-container h1 {
+  margin-bottom: 25px;
+  color: #00ffcc;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3.2rem;
+  text-shadow: 
+    0 0 20px rgba(0, 255, 204, 0.8),
+    0 0 40px rgba(0, 255, 204, 0.4);
+  letter-spacing: 3px;
+  animation: textGlow 2s infinite alternate;
+}
+
+@keyframes textGlow {
+  0% { text-shadow: 0 0 20px rgba(0, 255, 204, 0.8); }
+  100% { text-shadow: 0 0 30px rgba(0, 255, 204, 1), 0 0 60px rgba(0, 255, 204, 0.6); }
+}
+
+.login-container p {
+  margin-bottom: 35px;
+  color: #aaffee;
+  font-size: 1.2rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.version-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff0066, #ff6600);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.password-input {
+  position: relative;
+  margin: 40px 0;
+}
+
+#password {
+  width: 100%;
+  padding: 22px 25px;
+  background: rgba(0, 5, 15, 0.8);
+  border: 2px solid #00ffcc;
+  border-radius: 20px;
+  color: #00ffcc;
+  font-size: 1.3rem;
+  text-align: center;
+  letter-spacing: 4px;
+  font-family: 'Orbitron', monospace;
+  direction: ltr;
+  transition: all 0.3s;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+}
+
+#password:focus {
+  outline: none;
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.7);
+  border-color: #66ffd9;
+  transform: scale(1.02);
+}
+
+.password-hint {
+  color: #66ccff;
+  font-size: 1rem;
+  margin-top: 15px;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.attempts-counter {
+  color: #ffcc00;
+  font-weight: bold;
+  margin-top: 15px;
+  font-size: 1.1rem;
+}
+
+.error-message {
+  color: #ff6666;
+  margin-top: 20px;
+  min-height: 30px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+  animation: errorShake 0.5s;
+}
+
+@keyframes errorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+.login-btn {
+  background: linear-gradient(135deg, #00ffcc, #00997a, #00ccff);
+  background-size: 200% 200%;
+  color: #001a14;
+  border: none;
+  padding: 18px 50px;
+  font-size: 1.3rem;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+  margin-top: 25px;
+  width: 100%;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  animation: gradientShift 3s infinite alternate;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.login-btn:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.8);
+}
+
+.login-btn:active {
+  transform: scale(0.98);
+}
+
+.login-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(30deg);
+  transition: left 0.6s;
+}
+
+.login-btn:hover::after {
+  left: 120%;
+}
+
+/* تصميم الهيدر المتطور */
+.header {
+  background: rgba(0, 10, 25, 0.9);
+  padding: 20px 30px;
+  border-bottom: 3px solid #00ffcc;
+  box-shadow: 
+    0 0 30px rgba(0, 255, 204, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 2rem;
+  font-weight: 900;
+  text-shadow: 
+    0 0 15px rgba(0, 255, 204, 0.8),
+    0 0 30px rgba(0, 255, 204, 0.4);
+  font-family: 'Orbitron', sans-serif;
+  position: relative;
+}
+
+.logo i {
+  color: #00ffcc;
+  font-size: 2.5rem;
+  animation: logoSpin 10s infinite linear;
+}
+
+@keyframes logoSpin {
+  0% { transform: rotateY(0); }
+  100% { transform: rotateY(360deg); }
+}
+
+.logo-badge {
+  background: linear-gradient(135deg, #ff0066, #ff6600);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  position: absolute;
+  top: -10px;
+  right: -15px;
+}
+
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(0, 20, 40, 0.6);
+  padding: 10px 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(0, 255, 204, 0.3);
+}
+
+.player-avatar {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #00ffcc, #0099ff);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #001a14;
+}
+
+.player-name {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.player-level {
+  color: #ffcc00;
+  font-weight: bold;
+}
+
+.stats-container {
+  display: flex;
+  gap: 25px;
+  font-size: 1.1rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 30, 60, 0.7);
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 255, 204, 0.4);
+  min-width: 140px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 204, 0.1), transparent);
+  transform: translateX(-100%);
+  animation: statGlow 3s infinite;
+}
+
+@keyframes statGlow {
+  100% { transform: translateX(100%); }
+}
+
+.stat i {
+  color: #00ffcc;
+  font-size: 1.3rem;
+}
+
+.stat-value {
+  font-weight: bold;
+  font-size: 1.3rem;
+  font-family: 'Orbitron', monospace;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: #88ffdd;
+}
+
+/* المحتوى الرئيسي */
+.container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 30px;
+  text-align: center;
+}
+
+.game-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.stat-card {
+  background: rgba(10, 25, 50, 0.8);
+  padding: 25px;
+  border-radius: 20px;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-10px);
+  border-color: #00ffcc;
+  box-shadow: 0 10px 30px rgba(0, 255, 204, 0.3);
+}
+
+.stat-card h3 {
+  color: #88ffdd;
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+}
+
+.stat-card-value {
+  font-size: 2.5rem;
+  font-family: 'Orbitron', monospace;
+  font-weight: bold;
+  background: linear-gradient(135deg, #00ffcc, #00aaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.progress-container {
+  background: rgba(0, 30, 60, 0.6);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 40px 0;
+  border: 2px solid rgba(0, 255, 204, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.progress-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00ffcc;
+}
+
+.progress-percent {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ffcc00;
+}
+
+.progress-bar-bg {
+  height: 25px;
+  background: rgba(0, 20, 40, 0.8);
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, 
+    #00ffcc 0%, 
+    #00ccff 25%, 
+    #0066ff 50%, 
+    #9900ff 75%, 
+    #ff00cc 100%);
+  border-radius: 15px;
+  width: 2%;
+  transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.3), 
+    transparent);
+  transform: translateX(-100%);
+  animation: progressShine 2s infinite;
+}
+
+@keyframes progressShine {
+  100% { transform: translateX(100%); }
+}
+
+.stage-indicators {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.stage-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(0, 255, 204, 0.2);
+  transition: all 0.3s;
+}
+
+.stage-dot.active {
+  background: #00ffcc;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.8);
+  transform: scale(1.3);
+}
+
+.stage-dot.completed {
+  background: #00cc66;
+}
+
+/* صندوق اللغز المتطور */
+.game-box {
+  background: rgba(10, 15, 35, 0.9);
+  padding: 50px;
+  border-radius: 30px;
+  box-shadow: 
+    0 0 50px rgba(0, 255, 204, 0.4),
+    inset 0 0 30px rgba(0, 255, 204, 0.1);
+  margin: 40px auto;
+  width: 100%;
+  max-width: 800px;
+  transition: all 0.5s;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+}
+
+.game-box::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, 
+    #00ffcc, #ff00cc, #00ccff, #ffcc00, #00ffcc);
+  background-size: 400% 400%;
+  z-index: -1;
+  filter: blur(20px);
+  opacity: 0.3;
+  animation: borderFlow 8s infinite linear;
+}
+
+@keyframes borderFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.game-box:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 
+    0 0 70px rgba(0, 255, 204, 0.6),
+    inset 0 0 40px rgba(0, 255, 204, 0.2);
+}
+
+.stage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(0, 255, 204, 0.3);
+  position: relative;
+}
+
+.stage-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, #00ffcc, transparent);
+}
+
+.stage-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.2rem;
+  background: linear-gradient(135deg, #00ffcc, #00aaff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+}
+
+.stage-difficulty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.difficulty-badge {
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  background: #ffcc00;
+  color: #001a14;
+}
+
+.stage-category {
+  color: #88ffdd;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 30, 60, 0.6);
+  padding: 8px 20px;
+  border-radius: 15px;
+}
+
+.question-container {
+  background: rgba(0, 15, 30, 0.8);
+  padding: 40px;
+  border-radius: 20px;
+  margin: 30px 0;
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  position: relative;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#question {
+  font-size: 1.8rem;
+  line-height: 1.6;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.5);
+  max-width: 90%;
+  font-weight: 300;
+}
+
+.question-hint {
+  position: absolute;
+  bottom: 15px;
+  right: 20px;
+  color: #66ccff;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+.input-container {
+  position: relative;
+  margin: 40px 0;
+}
+
+#answer {
+  width: 100%;
+  padding: 25px 30px;
+  background: rgba(0, 10, 25, 0.9);
+  border: 3px solid #00ffcc;
+  border-radius: 20px;
+  color: #00ffcc;
+  font-size: 1.4rem;
+  transition: all 0.3s;
+  direction: ltr;
+  text-align: center;
+  font-family: 'Orbitron', monospace;
+  letter-spacing: 2px;
+  box-shadow: 
+    0 0 20px rgba(0, 255, 204, 0.3),
+    inset 0 0 10px rgba(0, 255, 204, 0.1);
+}
+
+#answer:focus {
+  outline: none;
+  box-shadow: 
+    0 0 40px rgba(0, 255, 204, 0.7),
+    inset 0 0 20px rgba(0, 255, 204, 0.2);
+  border-color: #66ffd9;
+  background: rgba(0, 15, 35, 0.95);
+  transform: scale(1.02);
+}
+
+.input-hint {
+  color: #88ffdd;
+  margin-top: 15px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.buttons-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.action-btn {
+  padding: 20px 30px;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-weight: bold;
+  font-family: 'Exo 2', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn i {
+  font-size: 1.5rem;
+}
+
+#checkBtn {
+  background: linear-gradient(135deg, #00ff88, #00cc66);
+  color: #001a0d;
+  grid-column: span 2;
+}
+
+#checkBtn:hover {
+  background: linear-gradient(135deg, #00ffaa, #00ee77);
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(0, 255, 136, 0.4);
+}
+
+#hintBtn {
+  background: linear-gradient(135deg, #00aaff, #0066ff);
+  color: white;
+}
+
+#hintBtn:hover {
+  background: linear-gradient(135deg, #00ccff, #0088ff);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 170, 255, 0.4);
+}
+
+#skipBtn {
+  background: linear-gradient(135deg, #ffaa00, #ff6600);
+  color: white;
+}
+
+#skipBtn:hover {
+  background: linear-gradient(135deg, #ffcc00, #ff8800);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(255, 170, 0, 0.4);
+}
+
+#powerupBtn {
+  background: linear-gradient(135deg, #cc00ff, #9900cc);
+  color: white;
+}
+
+#powerupBtn:hover {
+  background: linear-gradient(135deg, #ff00ff, #cc00cc);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(204, 0, 255, 0.4);
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #ff0066;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+  box-shadow: 0 0 10px rgba(255, 0, 102, 0.8);
+}
+
+/* القدرات الخاصة */
+.powerups-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.powerup {
+  background: rgba(0, 30, 60, 0.8);
+  padding: 15px;
+  border-radius: 15px;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+  width: 100px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.powerup:hover:not(:disabled) {
+  transform: translateY(-5px) scale(1.1);
+  border-color: #ffcc00;
+  box-shadow: 0 10px 20px rgba(255, 204, 0, 0.3);
+}
+
+.powerup:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.powerup-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #ffcc00;
+}
+
+.powerup-name {
+  font-size: 0.9rem;
+  color: #88ffdd;
+  margin-bottom: 5px;
+}
+
+.powerup-count {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #00ffcc;
+  font-family: 'Orbitron', monospace;
+}
+
+/* الإشعارات */
+.notification {
+  position: fixed;
+  top: 100px;
+  right: 30px;
+  background: rgba(10, 25, 50, 0.95);
+  padding: 20px 30px;
+  border-radius: 15px;
+  border-left: 5px solid #00ffcc;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  transform: translateX(400px);
+  transition: transform 0.5s;
+  max-width: 400px;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification-title {
+  color: #00ffcc;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.notification-message {
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+/* شاشة النهاية المتطورة */
+.end-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(5, 10, 25, 0.98);
+  z-index: 2000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(30px);
+}
+
+.end-content {
+  background: linear-gradient(135deg, 
+    rgba(10, 20, 50, 0.95) 0%, 
+    rgba(20, 10, 40, 0.95) 100%);
+  padding: 60px;
+  border-radius: 40px;
+  box-shadow: 
+    0 0 100px rgba(0, 255, 204, 0.6),
+    inset 0 0 50px rgba(0, 255, 204, 0.1);
+  text-align: center;
+  max-width: 700px;
+  width: 90%;
+  border: 3px solid #00ffcc;
+  position: relative;
+  overflow: hidden;
+  animation: endScreenAppear 1s;
+}
+
+@keyframes endScreenAppear {
+  0% { opacity: 0; transform: scale(0.8) rotateX(-30deg); }
+  100% { opacity: 1; transform: scale(1) rotateX(0); }
+}
+
+.end-content h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 3.5rem;
+  background: linear-gradient(135deg, #00ffcc, #ff00cc, #00ccff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 30px;
+  text-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 40px 0;
+}
+
+.end-stat {
+  background: rgba(0, 30, 60, 0.6);
+  padding: 25px;
+  border-radius: 20px;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+}
+
+.end-stat-value {
+  font-size: 2.8rem;
+  font-family: 'Orbitron', monospace;
+  font-weight: bold;
+  color: #00ffcc;
+  margin: 10px 0;
+}
+
+.end-stat-label {
+  color: #88ffdd;
+  font-size: 1.1rem;
+}
+
+.rank-container {
+  background: linear-gradient(135deg, 
+    rgba(255, 204, 0, 0.2), 
+    rgba(255, 102, 0, 0.2));
+  padding: 30px;
+  border-radius: 25px;
+  margin: 30px 0;
+  border: 2px solid rgba(255, 204, 0, 0.5);
+}
+
+.player-rank {
+  font-size: 3rem;
+  font-family: 'Orbitron', sans-serif;
+  color: #ffcc00;
+  text-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+  margin: 20px 0;
+}
+
+.rewards-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.reward {
+  background: rgba(0, 255, 204, 0.1);
+  padding: 20px;
+  border-radius: 20px;
+  width: 150px;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+}
+
+.reward-icon {
+  font-size: 3rem;
+  color: #ffcc00;
+  margin-bottom: 15px;
+}
+
+.reward-amount {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #00ffcc;
+  font-family: 'Orbitron', monospace;
+}
+
+.end-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.end-btn {
+  padding: 20px 40px;
+  font-size: 1.2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 200px;
+  justify-content: center;
+}
+
+#restartBtn {
+  background: linear-gradient(135deg, #00ffcc, #00997a);
+  color: #001a14;
+}
+
+#restartBtn:hover {
+  background: linear-gradient(135deg, #00ffaa, #008066);
+  transform: translateY(-5px) scale(1.05);
+}
+
+#shareBtn {
+  background: linear-gradient(135deg, #0066ff, #0033cc);
+  color: white;
+}
+
+#shareBtn:hover {
+  background: linear-gradient(135deg, #0088ff, #0055ff);
+  transform: translateY(-5px) scale(1.05);
+}
+
+/* الفوتر */
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  padding: 20px;
+  background: linear-gradient(
+    to top, 
+    rgba(0, 20, 40, 0.95) 0%, 
+    transparent 100%
+  );
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  z-index: 100;
+}
+
+.social-links {
+  display: flex;
+  gap: 20px;
+}
+
+.social-link {
+  width: 45px;
+  height: 45px;
+  background: rgba(0, 255, 204, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00ffcc;
+  font-size: 1.3rem;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+.social-link:hover {
+  background: rgba(0, 255, 204, 0.2);
+  color: #ffffff;
+  transform: translateY(-5px);
+  border-color: #00ffcc;
+}
+
+/* تصميم متجاوب */
+@media (max-width: 1200px) {
+  .container {
+    max-width: 95%;
+  }
+  
+  .stats-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  
+  .player-info {
+    order: 2;
+  }
+  
+  .logo-container {
+    order: 1;
+  }
+  
+  .stats-container {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .game-box {
+    padding: 30px 20px;
+  }
+  
+  #question {
+    font-size: 1.4rem;
+  }
+  
+  .buttons-container {
+    grid-template-columns: 1fr;
+  }
+  
+  #checkBtn {
+    grid-column: 1;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .end-buttons {
+    flex-direction: column;
+  }
+  
+  .end-btn {
+    min-width: auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-overlay"></div>
+<canvas id="matrix"></canvas>
+
+<!-- شاشة الدخول -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-container">
+    <div class="version-badge">ELITE EDITION v3.0</div>
+    <h1><i class="fas fa-user-secret"></i> PROTOCOL X</h1>
+    <p>النسخة المتطورة - 50 لغز تحدي<br> نظام نقاط متقدم • قدرات خاصة • تصنيف عالمي</p>
+    
+    <div class="password-input">
+      <input type="password" id="password" placeholder="أدخل كلمة المرور للوصول" autocomplete="off" maxlength="20">
+      <div class="password-hint">
+        <i class="fas fa-key"></i>
+        كلمة السر: "matrix" (للاختبار)
+      </div>
+      <div class="attempts-counter" id="attemptsCounter">المحاولات المتبقية: <span>5</span></div>
+    </div>
+    
+    <div class="error-message" id="errorMsg"></div>
+    
+    <button class="login-btn" onclick="checkPassword()">
+      <i class="fas fa-unlock-alt"></i>
+      تفعيل النظام
+    </button>
+    
+    <div style="margin-top: 30px; color: #66ccff; font-size: 0.9rem; opacity: 0.8;">
+      <i class="fas fa-shield-alt"></i> نظام حماية متقدم • سجل الألعاب محفوظ
+    </div>
+  </div>
+</div>
+
+<!-- الهيدر -->
+<div class="header" style="display: none;" id="gameHeader">
+  <div class="logo-container">
+    <div class="logo">
+      <i class="fas fa-gamepad"></i>
+      <span>PROTOCOL X</span>
+      <span class="logo-badge">ELITE</span>
+    </div>
+    <div class="player-info">
+      <div class="player-avatar" id="playerAvatar">IS</div>
+      <div>
+        <div class="player-name">المحارب</div>
+        <div class="player-level">المستوى <span id="playerLevel">1</span></div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="stats-container">
+    <div class="stat">
+      <i class="fas fa-clock"></i>
+      <div>
+        <div class="stat-value" id="timer">00:00</div>
+        <div class="stat-label">الوقت</div>
+      </div>
+    </div>
+    <div class="stat">
+      <i class="fas fa-star"></i>
+      <div>
+        <div class="stat-value" id="score">0</div>
+        <div class="stat-label">النقاط</div>
+      </div>
+    </div>
+    <div class="stat">
+      <i class="fas fa-brain"></i>
+      <div>
+        <div class="stat-value" id="stageNum">1/50</div>
+        <div class="stat-label">المرحلة</div>
+      </div>
+    </div>
+    <div class="stat">
+      <i class="fas fa-fire"></i>
+      <div>
+        <div class="stat-value" id="streak">0</div>
+        <div class="stat-label">متتالية</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- المحتوى الرئيسي -->
+<div class="container" style="display: none;" id="gameContainer">
+  <div class="game-stats">
+    <div class="stat-card">
+      <h3><i class="fas fa-tachometer-alt"></i> السرعة</h3>
+      <div class="stat-card-value" id="speedStat">0ث/س</div>
+    </div>
+    <div class="stat-card">
+      <h3><i class="fas fa-percentage"></i> الدقة</h3>
+      <div class="stat-card-value" id="accuracyStat">100%</div>
+    </div>
+    <div class="stat-card">
+      <h3><i class="fas fa-trophy"></i> الترتيب</h3>
+      <div class="stat-card-value" id="rankStat">#--</div>
+    </div>
+    <div class="stat-card">
+      <h3><i class="fas fa-bolt"></i> الطاقة</h3>
+      <div class="stat-card-value" id="energyStat">100%</div>
+    </div>
+  </div>
+
+  <div class="progress-container">
+    <div class="progress-header">
+      <div class="progress-title">تقدم المهمة</div>
+      <div class="progress-percent" id="progressPercent">2%</div>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="stage-indicators" id="stageIndicators"></div>
+  </div>
+
+  <!-- القدرات الخاصة -->
+  <div class="powerups-container" id="powerupsContainer">
+    <!-- سيتم إضافة القدرات ديناميكياً -->
+  </div>
+
+  <!-- صندوق اللعبة -->
+  <div class="game-box" id="gameBox">
+    <div class="stage-header">
+      <div>
+        <div class="stage-title" id="stageTitle">المرحلة 1</div>
+        <div class="stage-category">
+          <i class="fas fa-calculator"></i>
+          <span id="stageCategory">رياضيات</span>
+        </div>
+      </div>
+      <div class="stage-difficulty">
+        <div class="difficulty-badge" id="difficultyBadge">سهل</div>
+      </div>
+    </div>
+    
+    <div class="question-container">
+      <p id="question">جاري تحميل اللغز...</p>
+      <div class="question-hint">
+        <i class="fas fa-info-circle"></i>
+        <span id="questionHint">أدخل الإجابة في الحقل أدناه</span>
+      </div>
+    </div>
+    
+    <div class="input-container">
+      <input type="text" id="answer" placeholder="اكتب الإجابة هنا ثم اضغط Enter" autocomplete="off">
+      <div class="input-hint">
+        <i class="fas fa-keyboard"></i>
+        استخدم زر Enter للإجابة السريعة
+      </div>
+    </div>
+    
+    <div class="buttons-container">
+      <button class="action-btn" id="checkBtn" onclick="checkAnswer()">
+        <i class="fas fa-check-circle"></i>
+        تحقق من الإجابة
+        <span class="btn-badge">✓</span>
+      </button>
+      <button class="action-btn" id="hintBtn" onclick="useHint()">
+        <i class="fas fa-lightbulb"></i>
+        تلميح
+        <span class="btn-badge" id="hintCount">3</span>
+      </button>
+      <button class="action-btn" id="skipBtn" onclick="skipStage()">
+        <i class="fas fa-forward"></i>
+        تخطي
+        <span class="btn-badge" id="skipCount">3</span>
+      </button>
+      <button class="action-btn" id="powerupBtn" onclick="showPowerups()">
+        <i class="fas fa-magic"></i>
+        قدرات
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- الإشعارات -->
+<div class="notification" id="notification">
+  <div class="notification-title" id="notificationTitle">مرحباً!</div>
+  <div class="notification-message" id="notificationMessage">جاري تحميل اللعبة...</div>
+</div>
+
+<!-- شاشة النهاية -->
+<div class="end-screen" id="endScreen">
+  <div class="end-content">
+    <h1><i class="fas fa-trophy"></i> إنجاز مذهل!</h1>
+    <p>لقد أكملت بنجاح جميع مراحل Protocol X Elite</p>
+    
+    <div class="stats-grid">
+      <div class="end-stat">
+        <div class="end-stat-label">النقاط النهائية</div>
+        <div class="end-stat-value" id="finalScore">0</div>
+      </div>
+      <div class="end-stat">
+        <div class="end-stat-label">الوقت الإجمالي</div>
+        <div class="end-stat-value" id="finalTime">00:00</div>
+      </div>
+      <div class="end-stat">
+        <div class="end-stat-label">نسبة الدقة</div>
+        <div class="end-stat-value" id="finalAccuracy">100%</div>
+      </div>
+      <div class="end-stat">
+        <div class="end-stat-label">المستوى</div>
+        <div class="end-stat-value" id="finalLevel">1</div>
+      </div>
+    </div>
+    
+    <div class="rank-container">
+      <div class="end-stat-label">تصنيفك النهائي</div>
+      <div class="player-rank" id="playerRank">ELITE</div>
+    </div>
+    
+    <div class="rewards-container">
+      <div class="reward">
+        <div class="reward-icon"><i class="fas fa-medal"></i></div>
+        <div class="end-stat-label">ميدالية</div>
+        <div class="reward-amount">🥇</div>
+      </div>
+      <div class="reward">
+        <div class="reward-icon"><i class="fas fa-coins"></i></div>
+        <div class="end-stat-label">نقاط الخبرة</div>
+        <div class="reward-amount" id="xpReward">1000</div>
+      </div>
+      <div class="reward">
+        <div class="reward-icon"><i class="fas fa-gem"></i></div>
+        <div class="end-stat-label">الجوائز</div>
+        <div class="reward-amount" id="gemsReward">50</div>
+      </div>
+    </div>
+    
+    <div class="end-buttons">
+      <button class="end-btn" id="restartBtn" onclick="restartGame()">
+        <i class="fas fa-redo"></i>
+        بدء لعبة جديدة
+      </button>
+      <button class="end-btn" id="shareBtn" onclick="shareResult()">
+        <i class="fas fa-share-alt"></i>
+        مشاركة النتيجة
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- الفوتر -->
+<footer style="display: none;" id="gameFooter">
+  <div>© 2024 Protocol X Elite | تصميم وتطوير إسلام</div>
+  <div class="social-links">
+    <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+    <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+  </div>
+</footer>
+
+<script>
+// ===== النظام الأساسي =====
+const GAME_VERSION = "3.0.1";
+const SECRET_PASSWORD = "matrix"; // كلمة السر للتجربة
+const MAX_ATTEMPTS = 5;
+const TOTAL_STAGES = 50;
+
+// ===== متغيرات اللعبة =====
+let currentStage = 0;
+let score = 0;
+let totalTime = 0;
+let stageTime = 0;
+let gameActive = false;
+let loginAttempts = MAX_ATTEMPTS;
+let answerStreak = 0;
+let highestStreak = 0;
+let correctAnswers = 0;
+let hintsUsed = 0;
+let skipsUsed = 0;
+let totalHints = 3;
+let totalSkips = 3;
+let playerLevel = 1;
+let playerXP = 0;
+let playerEnergy = 100;
+let gameStartTime = 0;
+
+// ===== القدرات الخاصة =====
+const powerups = {
+  timeFreeze: { count: 2, active: false, duration: 10000 },
+  doublePoints: { count: 1, active: false, duration: 30000 },
+  revealAnswer: { count: 1, active: false },
+  extraHint: { count: 2, active: false }
+};
+
+// ===== مصفوفة الألغاز المتقدمة =====
+const riddles = [
+  // المستوى 1-10: سهلة (رياضيات ومعلومات عامة)
+  { 
+    q: "5 × 6 + 4 ÷ 2 = ?", 
+    a: "32", 
+    hint: "حسب ترتيب العمليات: × و ÷ أولاً",
+    category: "رياضيات",
+    difficulty: 1,
+    points: 10,
+    timeLimit: 30
+  },
+  { 
+    q: "عاصمة اليابان؟", 
+    a: "طوكيو", 
+    hint: "مدينة معروفة بالتكنولوجيا والأنمي",
+    category: "جغرافيا",
+    difficulty: 1,
+    points: 10,
+    timeLimit: 25
+  },
+  { 
+    q: "كم عدد أيام السنة الكبيسة؟", 
+    a: "366", 
+    hint: "سنة تحتوي على يوم إضافي في فبراير",
+    category: "معلومات عامة",
+    difficulty: 1,
+    points: 10,
+    timeLimit: 20
+  },
+  { 
+    q: "الجذر التربيعي لـ 144؟", 
+    a: "12", 
+    hint: "12 × 12 = 144",
+    category: "رياضيات",
+    difficulty: 1,
+    points: 10,
+    timeLimit: 20
+  },
+  { 
+    q: "ما هو العدد الأولي بعد 20؟", 
+    a: "23", 
+    hint: "عدد يقبل القسمة على نفسه وعلى 1 فقط",
+    category: "رياضيات",
+    difficulty: 1,
+    points: 10,
+    timeLimit: 25
+  },
+  
+  // المستوى 11-20: متوسطة (تشفير وألغاز منطقية)
+  { 
+    q: "فك التشفير (ROT13): Xrl", 
+    a: "key", 
+    hint: "كل حرف يتم إزاحة 13 موقعاً في الأبجدية",
+    category: "تشفير",
+    difficulty: 2,
+    points: 15,
+    timeLimit: 35
+  },
+  { 
+    q: "Binary: 01001000 01101001 = ?", 
+    a: "hi", 
+    hint: "تحويل ثنائي إلى نص",
+    category: "تشفير",
+    difficulty: 2,
+    points: 15,
+    timeLimit: 40
+  },
+  { 
+    q: "أخي ابن أمك وليس أخاك، فمن يكون؟", 
+    a: "أنت", 
+    hint: "فكر في نفسك",
+    category: "ألغاز منطقية",
+    difficulty: 2,
+    points: 15,
+    timeLimit: 30
+  },
+  { 
+    q: "شيء يلف حول نفسه ولا يتحرك من مكانه؟", 
+    a: "الساعة", 
+    hint: "توجد في كل مكان",
+    category: "ألغاز منطقية",
+    difficulty: 2,
+    points: 15,
+    timeLimit: 30
+  },
+  
+  // المستوى 21-30: متقدمة (برمجة وتقنية)
+  { 
+    q: "ماذا يطبع: print(2**3 + 4//2)", 
+    a: "10", 
+    hint: "** أس، // قسمة صحيحة",
+    category: "برمجة",
+    difficulty: 3,
+    points: 20,
+    timeLimit: 45
+  },
+  { 
+    q: "كم بت في البايت؟", 
+    a: "8", 
+    hint: "وحدة قياس البيانات",
+    category: "تقنية",
+    difficulty: 3,
+    points: 20,
+    timeLimit: 20
+  },
+  { 
+    q: "أول لغة برمجة؟", 
+    a: "fortran", 
+    hint: "اخترعت في الخمسينات",
+    category: "برمجة",
+    difficulty: 3,
+    points: 20,
+    timeLimit: 30
+  },
+  
+  // المستوى 31-40: صعبة (أنمي وألعاب)
+  { 
+    q: "كم عدد دراجون بولات يحتاجها شينرون؟", 
+    a: "7", 
+    hint: "مجموعة الكرات البرتقالية",
+    category: "أنمي",
+    difficulty: 4,
+    points: 25,
+    timeLimit: 40
+  },
+  { 
+    q: "من هو مؤسس قرية كونوها؟", 
+    a: "هاشيراما سينجو", 
+    hint: "الهوكاجي الأول",
+    category: "أنمي",
+    difficulty: 4,
+    points: 25,
+    timeLimit: 40
+  },
+  { 
+    q: "ما هي أطول لعبة فيديو من حيث القصة؟", 
+    a: "Persona 5", 
+    hint: "لعبة RPG يابانية",
+    category: "ألعاب",
+    difficulty: 4,
+    points: 25,
+    timeLimit: 35
+  },
+  
+  // المستوى 41-50: تحدي (معادلات وأسئلة متقدمة)
+  { 
+    q: "حل المعادلة: 3x² - 12 = 0", 
+    a: "2,-2", 
+    hint: "x² = 4",
+    category: "رياضيات متقدمة",
+    difficulty: 5,
+    points: 30,
+    timeLimit: 50
+  },
+  { 
+    q: "ما هو مجموع زوايا المثلث؟", 
+    a: "180", 
+    hint: "درجة",
+    category: "هندسة",
+    difficulty: 5,
+    points: 30,
+    timeLimit: 20
+  },
+  { 
+    q: "كم عدد الأعداد الأولية بين 1 و 50؟", 
+    a: "15", 
+    hint: "2,3,5,7,11,13,17,19,23,29,31,37,41,43,47",
+    category: "رياضيات متقدمة",
+    difficulty: 5,
+    points: 30,
+    timeLimit: 60
+  },
+  { 
+    q: "ما هو العدد الذهبي؟", 
+    a: "1.618", 
+    hint: "نسبة رياضية خاصة",
+    category: "رياضيات متقدمة",
+    difficulty: 5,
+    points: 30,
+    timeLimit: 45
+  },
+  { 
+    q: "كم عدد الكروموسومات في الإنسان؟", 
+    a: "46", 
+    hint: "23 زوجاً",
+    category: "علم الأحياء",
+    difficulty: 5,
+    points: 30,
+    timeLimit: 35
+  },
+  { 
+    q: "ما هي أسرع حيوان بري؟", 
+    a: "الفهد", 
+    hint: "ينتمي لفصيلة السنوريات",
+    category: "معلومات عامة",
+    difficulty: 5,
+    points: 30,
+    timeLimit: 25
+  }
+];
+
+// أكمل المصفوفة لتصبح 50 سؤالاً
+for (let i = riddles.length; i < TOTAL_STAGES; i++) {
+  riddles.push({
+    q: `سؤال تحدي ${i + 1}: ${Math.floor(Math.random() * 100) + 10} + ${Math.floor(Math.random() * 50) + 5} = ?`,
+    a: `${Math.floor(Math.random() * 150) + 15}`,
+    hint: "أوجد ناتج الجمع",
+    category: "رياضيات",
+    difficulty: Math.floor(Math.random() * 5) + 1,
+    points: 10 + Math.floor(Math.random() * 20),
+    timeLimit: 30
+  });
+}
+
+// ===== نظام كلمة السر =====
+function checkPassword() {
+  const passwordInput = document.getElementById("password").value.trim();
+  const errorMsg = document.getElementById("errorMsg");
+  const attemptsSpan = document.getElementById("attemptsCounter").querySelector("span");
+  
+  if (passwordInput.toLowerCase() === SECRET_PASSWORD) {
+    // دخول ناجح
+    loginAttempts = MAX_ATTEMPTS;
+    showNotification("نجاح الدخول", "مرحباً بك في Protocol X Elite!");
+    startGame();
+  } else {
+    // دخول فاشل
+    loginAttempts--;
+    attemptsSpan.textContent = loginAttempts;
+    
+    if (loginAttempts <= 0) {
+      errorMsg.innerHTML = "❌ تم حظر النظام! حاول لاحقاً.";
+      document.getElementById("password").disabled = true;
+      document.querySelector(".login-btn").disabled = true;
+      showNotification("نظام محمي", "تم تجاوز عدد المحاولات المسموح بها");
+    } else {
+      errorMsg.innerHTML = `❌ كلمة مرور خاطئة! المحاولات المتبقية: ${loginAttempts}`;
+      document.getElementById("password").style.animation = "errorShake 0.5s";
+      document.getElementById("password").style.borderColor = "#ff3300";
+      
+      setTimeout(() => {
+        document.getElementById("password").style.animation = "";
+        document.getElementById("password").style.borderColor = "#00ffcc";
+        errorMsg.innerHTML = "";
+      }, 2000);
+      
+      showNotification("تحذير أمني", `محاولة دخول خاطئة. المحاولات المتبقية: ${loginAttempts}`);
+    }
+    
+    document.getElementById("password").value = "";
+    document.getElementById("password").focus();
+  }
+}
+
+// ===== بدء اللعبة =====
+function startGame() {
+  gameActive = true;
+  gameStartTime = Date.now();
+  
+  // إظهار عناصر اللعبة
+  document.getElementById("loginScreen").style.opacity = "0";
+  setTimeout(() => {
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("gameHeader").style.display = "flex";
+    document.getElementById("gameContainer").style.display = "block";
+    document.getElementById("gameFooter").style.display = "flex";
+  }, 1000);
+  
+  // تهيئة اللعبة
+  initializeGame();
+  loadStage();
+  startTimer();
+  updateStats();
+  initializePowerups();
+  createParticles(100);
+  
+  // تأثير صوتي
+  playSound("start");
+}
+
+// ===== تهيئة اللعبة =====
+function initializeGame() {
+  // إعداد شريط المراحل
+  const stageIndicators = document.getElementById("stageIndicators");
+  stageIndicators.innerHTML = "";
+  
+  for (let i = 0; i < TOTAL_STAGES; i++) {
+    const dot = document.createElement("div");
+    dot.className = "stage-dot";
+    if (i === 0) dot.classList.add("active");
+    stageIndicators.appendChild(dot);
+  }
+}
+
+// ===== تحميل المرحلة =====
+function loadStage() {
+  if (!gameActive) return;
+  
+  const riddle = riddles[currentStage];
+  
+  // تحديث واجهة المرحلة
+  document.getElementById("stageTitle").textContent = `المرحلة ${currentStage + 1}`;
+  document.getElementById("stageNum").textContent = `${currentStage + 1}/${TOTAL_STAGES}`;
+  document.getElementById("question").textContent = riddle.q;
+  document.getElementById("stageCategory").textContent = riddle.category;
+  document.getElementById("questionHint").textContent = `الصعوبة: ${"★".repeat(riddle.difficulty)}`;
+  
+  // تحديث شدة الصعوبة
+  const difficultyText = ["سهل", "متوسط", "متقدم", "صعب", "تحدي"];
+  document.getElementById("difficultyBadge").textContent = difficultyText[riddle.difficulty - 1] || "متوسط";
+  
+  // تحديث شريط التقدم
+  const progressPercent = ((currentStage + 1) / TOTAL_STAGES) * 100;
+  document.getElementById("progressFill").style.width = `${progressPercent}%`;
+  document.getElementById("progressPercent").textContent = `${Math.round(progressPercent)}%`;
+  
+  // تحديث مؤشرات المراحل
+  const dots = document.querySelectorAll(".stage-dot");
+  dots.forEach((dot, index) => {
+    dot.classList.remove("active");
+    if (index === currentStage) dot.classList.add("active");
+    if (index < currentStage) dot.classList.add("completed");
+  });
+  
+  // إعادة تعيين وقت المرحلة
+  stageTime = 0;
+  document.getElementById("answer").value = "";
+  document.getElementById("answer").focus();
+  
+  // تحديث الإحصائيات
+  updateStats();
+}
+
+// ===== المؤقت =====
+let timerInterval;
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (gameActive) {
+      totalTime++;
+      stageTime++;
+      
+      // تحديث الوقت بالتنسيق MM:SS
+      const minutes = Math.floor(totalTime / 60);
+      const seconds = totalTime % 60;
+      document.getElementById("timer").textContent = 
+        `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      // تحديث الطاقة
+      if (totalTime % 10 === 0 && playerEnergy > 0) {
+        playerEnergy = Math.max(playerEnergy - 1, 0);
+        updateStats();
+      }
+      
+      // تحذير الوقت
+      const timeLimit = riddles[currentStage].timeLimit;
+      if (stageTime > timeLimit - 10 && stageTime <= timeLimit) {
+        showNotification("تحذير الوقت", `زمن المرحلة ينفذ! ${timeLimit - stageTime} ثانية متبقية`);
+      }
+      
+      // انتهاء الوقت
+      if (stageTime > timeLimit) {
+        timeUp();
+      }
+    }
+  }, 1000);
+}
+
+// ===== انتهاء الوقت =====
+function timeUp() {
+  showNotification("انتهى الوقت!", "لقد تجاوزت الوقت المحدد للمرحلة");
+  score = Math.max(score - 5, 0);
+  answerStreak = 0;
+  playerEnergy = Math.max(playerEnergy - 10, 0);
+  nextStage();
+}
+
+// ===== التحقق من الإجابة =====
+function checkAnswer() {
+  if (!gameActive) return;
+  
+  const userAnswer = document.getElementById("answer").value.trim().toLowerCase();
+  const correctAnswer = riddles[currentStage].a.toLowerCase();
+  
+  if (userAnswer === correctAnswer) {
+    // إجابة صحيحة
+    handleCorrectAnswer();
+  } else {
+    // إجابة خاطئة
+    handleWrongAnswer();
+  }
+}
+
+// ===== الإجابة الصحيحة =====
+function handleCorrectAnswer() {
+  const riddle = riddles[currentStage];
+  
+  // حساب النقاط
+  let pointsEarned = riddle.points;
+  let timeBonus = 0;
+  let streakBonus = 0;
+  
+  // مكافأة السرعة
+  const timeRatio = Math.max(0, (riddle.timeLimit - stageTime) / riddle.timeLimit);
+  timeBonus = Math.round(pointsEarned * timeRatio * 0.5);
+  
+  // مكافأة المتتالية
+  answerStreak++;
+  highestStreak = Math.max(highestStreak, answerStreak);
+  streakBonus = Math.min(answerStreak * 2, 20);
+  
+  // مكافأة الطاقة
+  const energyBonus = Math.round(pointsEarned * (playerEnergy / 100) * 0.3);
+  
+  // نقاط إضافية للصعوبة
+  const difficultyBonus = riddle.difficulty * 3;
+  
+  // النقاط الإجمالية
+  const totalPoints = pointsEarned + timeBonus + streakBonus + energyBonus + difficultyBonus;
+  score += Math.round(totalPoints);
+  correctAnswers++;
+  
+  // زيادة الخبرة
+  playerXP += Math.round(totalPoints * 0.5);
+  
+  // زيادة الطاقة
+  playerEnergy = Math.min(playerEnergy + 5, 100);
+  
+  // تحديث المستوى
+  updatePlayerLevel();
+  
+  // تأثيرات بصرية
+  createSuccessParticles();
+  document.getElementById("gameBox").style.borderColor = "#00ff66";
+  document.getElementById("gameBox").style.boxShadow = "0 0 60px rgba(0, 255, 102, 0.6)";
+  
+  // إشعار النجاح
+  showNotification("إجابة صحيحة! 🎉", 
+    `+${Math.round(totalPoints)} نقطة | مكافأة السرعة: +${timeBonus} | متتالية: ${answerStreak}`);
+  
+  // الانتقال للمرحلة التالية
+  setTimeout(() => {
+    document.getElementById("gameBox").style.borderColor = "";
+    document.getElementById("gameBox").style.boxShadow = "";
+    nextStage();
+  }, 1000);
+}
+
+// ===== الإجابة الخاطئة =====
+function handleWrongAnswer() {
+  // عقوبات
+  score = Math.max(score - 10, 0);
+  answerStreak = 0;
+  playerEnergy = Math.max(playerEnergy - 15, 0);
+  
+  // تأثيرات بصرية
+  createErrorParticles();
+  document.getElementById("gameBox").style.animation = "shake 0.5s";
+  document.getElementById("answer").style.borderColor = "#ff3300";
+  
+  // إشعار الخطأ
+  showNotification("إجابة خاطئة ❌", "خسرت 10 نقاط وانقطعت متتالية النجاح");
+  
+  // إعادة الحقل للطبيعي
+  setTimeout(() => {
+    document.getElementById("gameBox").style.animation = "";
+    document.getElementById("answer").style.borderColor = "";
+    document.getElementById("answer").focus();
+  }, 500);
+}
+
+// ===== المرحلة التالية =====
+function nextStage() {
+  currentStage++;
+  
+  if (currentStage < TOTAL_STAGES) {
+    loadStage();
+    createTransitionParticles();
+  } else {
+    finishGame();
+  }
+}
+
+// ===== استخدام تلميح =====
+function useHint() {
+  if (hintsUsed >= totalHints) {
+    showNotification("لا توجد تلميحات", "لقد استخدمت جميع تلميحاتك");
+    return;
+  }
+  
+  const hint = riddles[currentStage].hint;
+  hintsUsed++;
+  
+  document.getElementById("hintCount").textContent = totalHints - hintsUsed;
+  showNotification("تلميح 🧠", hint);
+  
+  // خصم نقاط
+  score = Math.max(score - 5, 0);
+  updateStats();
+  
+  // تأثيرات
+  createHintParticles();
+}
+
+// ===== تخطي مرحلة =====
+function skipStage() {
+  if (skipsUsed >= totalSkips) {
+    showNotification("لا يمكن التخطي", "لقد استخدمت جميع تخطياتك");
+    return;
+  }
+  
+  skipsUsed++;
+  answerStreak = 0;
+  
+  document.getElementById("skipCount").textContent = totalSkips - skipsUsed;
+  showNotification("مرحلة متخطية ⏩", "تم تخطي المرحلة الحالية");
+  
+  nextStage();
+}
+
+// ===== القدرات الخاصة =====
+function initializePowerups() {
+  const container = document.getElementById("powerupsContainer");
+  container.innerHTML = "";
+  
+  const powerupTypes = [
+    { id: "timeFreeze", name: "تجميد الوقت", icon: "fas fa-clock", color: "#00ccff" },
+    { id: "doublePoints", name: "نقاط مزدوجة", icon: "fas fa-star", color: "#ffcc00" },
+    { id: "revealAnswer", name: "كشف الإجابة", icon: "fas fa-eye", color: "#ff0066" },
+    { id: "extraHint", name: "تلميح إضافي", icon: "fas fa-lightbulb", color: "#00ff88" }
+  ];
+  
+  powerupTypes.forEach(powerup => {
+    const div = document.createElement("div");
+    div.className = "powerup";
+    div.innerHTML = `
+      <div class="powerup-icon" style="color: ${powerup.color}">
+        <i class="${powerup.icon}"></i>
+      </div>
+      <div class="powerup-name">${powerup.name}</div>
+      <div class="powerup-count">${powerups[powerup.id].count}</div>
+    `;
+    
+    div.onclick = () => activatePowerup(powerup.id);
+    container.appendChild(div);
+  });
+}
+
+function activatePowerup(powerupId) {
+  if (powerups[powerupId].count <= 0) {
+    showNotification("القدرة غير متاحة", "لقد استخدمت جميع شحنات هذه القدرة");
+    return;
+  }
+  
+  powerups[powerupId].count--;
+  powerups[powerupId].active = true;
+  
+  switch(powerupId) {
+    case 'timeFreeze':
+      showNotification("زمن متجمد ⏸️", "تم تجميد الوقت لمدة 10 ثوانٍ");
+      setTimeout(() => {
+        powerups[powerupId].active = false;
+        showNotification("انتهاء التأثير", "عودة الزمن للجريان");
+      }, 10000);
+      break;
+      
+    case 'doublePoints':
+      showNotification("نقاط مزدوجة ✨", "جميع النقاط مضاعفة لمدة 30 ثانية");
+      setTimeout(() => {
+        powerups[powerupId].active = false;
+        showNotification("انتهاء التأثير", "عودة النقاط للوضع الطبيعي");
+      }, 30000);
+      break;
+      
+    case 'revealAnswer':
+      const answer = riddles[currentStage].a;
+      showNotification("الكشف عن الإجابة 🔍", `الإجابة هي: ${answer}`);
+      powerups[powerupId].active = false;
+      break;
+      
+    case 'extraHint':
+      totalHints++;
+      document.getElementById("hintCount").textContent = totalHints - hintsUsed;
+      showNotification("تلميح إضافي 💡", "حصلت على تلميح إضافي!");
+      powerups[powerupId].active = false;
+      break;
+  }
+  
+  initializePowerups();
+}
+
+// ===== تحديث الإحصائيات =====
+function updateStats() {
+  // سرعة الإجابة
+  const speed = correctAnswers > 0 ? Math.round(stageTime / correctAnswers) : 0;
+  document.getElementById("speedStat").textContent = `${speed}ث/س`;
+  
+  // الدقة
+  const accuracy = currentStage > 0 ? Math.round((correctAnswers / currentStage) * 100) : 100;
+  document.getElementById("accuracyStat").textContent = `${accuracy}%`;
+  
+  // الترتيب
+  const rank = Math.max(1, 100 - Math.floor(score / 10));
+  document.getElementById("rankStat").textContent = `#${rank}`;
+  
+  // الطاقة
+  document.getElementById("energyStat").textContent = `${playerEnergy}%`;
+  
+  // المتتالية
+  document.getElementById("streak").textContent = answerStreak;
+  
+  // المستوى
+  document.getElementById("playerLevel").textContent = playerLevel;
+}
+
+// ===== تحديث مستوى اللاعب =====
+function updatePlayerLevel() {
+  const xpNeeded = playerLevel * 100;
+  if (playerXP >= xpNeeded) {
+    playerLevel++;
+    playerXP = playerXP - xpNeeded;
+    showNotification("ترقية مستوى! 🚀", `أنت الآن المستوى ${playerLevel}`);
+    
+    // مكافآت الترقي
+    totalHints += 2;
+    totalSkips += 1;
+    playerEnergy = 100;
+    
+    document.getElementById("hintCount").textContent = totalHints - hintsUsed;
+    document.getElementById("skipCount").textContent = totalSkips - skipsUsed;
+  }
+}
+
+// ===== إنهاء اللعبة =====
+function finishGame() {
+  gameActive = false;
+  clearInterval(timerInterval);
+  
+  // حساب النتائج النهائية
+  const accuracy = Math.round((correctAnswers / TOTAL_STAGES) * 100);
+  const minutes = Math.floor(totalTime / 60);
+  const seconds = totalTime % 60;
+  const xpEarned = Math.round(score * 0.7);
+  const gemsEarned = Math.floor(score / 20) + playerLevel * 10;
+  
+  // تحديث شاشة النهاية
+  document.getElementById("finalScore").textContent = score;
+  document.getElementById("finalTime").textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  document.getElementById("finalAccuracy").textContent = `${accuracy}%`;
+  document.getElementById("finalLevel").textContent = playerLevel;
+  document.getElementById("xpReward").textContent = xpEarned;
+  document.getElementById("gemsReward").textContent = gemsEarned;
+  
+  // تحديد الرتبة
+  let rank = "مبتدئ";
+  if (score >= 1000) rank = "محترف";
+  if (score >= 2000) rank = "خبير";
+  if (score >= 3000) rank = "نخبة";
+  if (score >= 4000) rank = "أسطورة";
+  document.getElementById("playerRank").textContent = rank;
+  
+  // إظهار شاشة النهاية
+  document.getElementById("endScreen").style.display = "flex";
+  
+  // تأثيرات النصر
+  createConfetti();
+  playSound("victory");
+  
+  // حفظ النتائج
+  saveGameResult();
+}
+
+// ===== حفظ النتائج =====
+function saveGameResult() {
+  const gameResult = {
+    version: GAME_VERSION,
+    score: score,
+    time: totalTime,
+    accuracy: Math.round((correctAnswers / TOTAL_STAGES) * 100),
+    level: playerLevel,
+    date: new Date().toISOString(),
+    rank: document.getElementById("playerRank").textContent
+  };
+  
+  localStorage.setItem("protocolX_lastResult", JSON.stringify(gameResult));
+  
+  // تحديث أفضل نتيجة
+  const bestResult = JSON.parse(localStorage.getItem("protocolX_bestResult")) || { score: 0 };
+  if (score > bestResult.score) {
+    localStorage.setItem("protocolX_bestResult", JSON.stringify(gameResult));
+    showNotification("رقم قياسي جديد! 🏆", `حطمت أفضل نتيجة سابقة: ${score} نقطة`);
+  }
+}
+
+// ===== إعادة تشغيل اللعبة =====
+function restartGame() {
+  // إعادة تعيين المتغيرات
+  currentStage = 0;
+  score = 0;
+  totalTime = 0;
+  stageTime = 0;
+  answerStreak = 0;
+  correctAnswers = 0;
+  hintsUsed = 0;
+  skipsUsed = 0;
+  totalHints = 3;
+  totalSkips = 3;
+  playerLevel = 1;
+  playerXP = 0;
+  playerEnergy = 100;
+  
+  // إعادة تعيين القدرات
+  Object.keys(powerups).forEach(key => {
+    powerups[key].count = key === "timeFreeze" ? 2 : 
+                         key === "doublePoints" ? 1 : 
+                         key === "revealAnswer" ? 1 : 2;
+    powerups[key].active = false;
+  });
+  
+  // إخفاء شاشة النهاية
+  document.getElementById("endScreen").style.display = "none";
+  
+  // إعادة تشغيل اللعبة
+  gameActive = true;
+  initializeGame();
+  loadStage();
+  startTimer();
+  initializePowerups();
+  updateStats();
+  
+  showNotification("لعبة جديدة! 🔄", "حظاً موفقاً في هذه المحاولة");
+}
+
+// ===== مشاركة النتيجة =====
+function shareResult() {
+  const shareText = `حصلت على ${score} نقطة في Protocol X Elite! 🎮\nالوقت: ${Math.floor(totalTime/60)}:${totalTime%60} | الدقة: ${Math.round((correctAnswers/TOTAL_STAGES)*100)}%\n\nجرب التحدي:`;
+  
+  if (navigator.share) {
+    navigator.share({
+      title: 'نتيجة Protocol X Elite',
+      text: shareText,
+      url: window.location.href
+    });
+  } else {
+    navigator.clipboard.writeText(shareText);
+    showNotification("تم النسخ! 📋", "تم نسخ النتيجة إلى الحافظة");
+  }
+}
+
+// ===== الإشعارات =====
+function showNotification(title, message) {
+  const notification = document.getElementById("notification");
+  const notificationTitle = document.getElementById("notificationTitle");
+  const notificationMessage = document.getElementById("notificationMessage");
+  
+  notificationTitle.textContent = title;
+  notificationMessage.textContent = message;
+  notification.classList.add("show");
+  
+  setTimeout(() => {
+    notification.classList.remove("show");
+  }, 3000);
+}
+
+// ===== تأثيرات الجسيمات =====
+function createParticles(count) {
+  const colors = ["#00ffcc", "#ff0066", "#00ff66", "#ffcc00", "#0099ff"];
+  
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.style.cssText = `
+      position: fixed;
+      width: ${Math.random() * 8 + 2}px;
+      height: ${Math.random() * 8 + 2}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 100;
+      left: ${Math.random() * 100}vw;
+      top: ${Math.random() * 100}vh;
+      opacity: 0;
+    `;
+    
+    document.body.appendChild(particle);
+    
+    const duration = Math.random() * 2 + 1;
+    const angle = Math.random() * Math.PI * 2;
+    const distance = Math.random() * 100 + 50;
+    
+    particle.animate([
+      { 
+        opacity: 0, 
+        transform: 'translate(0, 0) scale(0)' 
+      },
+      { 
+        opacity: 0.8, 
+        transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(1)` 
+      },
+      { 
+        opacity: 0, 
+        transform: `translate(${Math.cos(angle) * distance * 2}px, ${Math.sin(angle) * distance * 2}px) scale(0)` 
+      }
+    ], {
+      duration: duration * 1000,
+      easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)'
+    }).onfinish = () => particle.remove();
+  }
+}
+
+// جسيمات النجاح
+function createSuccessParticles() {
+  createParticles(30);
+}
+
+// جسيمات الخطأ
+function createErrorParticles() {
+  const colors = ["#ff3300", "#ff6600", "#ff0000"];
+  createParticles(20, colors);
+}
+
+// جسيمات التلميح
+function createHintParticles() {
+  const colors = ["#00aaff", "#0066ff", "#00ccff"];
+  createParticles(15, colors);
+}
+
+// جسيمات الانتقال
+function createTransitionParticles() {
+  createParticles(50);
+}
+
+// كونفيتي النصر
+function createConfetti() {
+  const colors = ["#00ffcc", "#ff0066", "#00ff66", "#ffcc00", "#0099ff", "#cc00ff"];
+  
+  for (let i = 0; i < 200; i++) {
+    const confetti = document.createElement("div");
+    confetti.className = "particle";
+    confetti.style.cssText = `
+      position: fixed;
+      width: ${Math.random() * 15 + 5}px;
+      height: ${Math.random() * 15 + 5}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+      pointer-events: none;
+      z-index: 1000;
+      left: ${Math.random() * 100}vw;
+      top: -20px;
+      opacity: 0.9;
+    `;
+    
+    document.body.appendChild(confetti);
+    
+    const duration = Math.random() * 3 + 2;
+    const angle = (Math.random() - 0.5) * Math.PI;
+    const distance = Math.random() * 300 + 200;
+    
+    confetti.animate([
+      { 
+        transform: 'translate(0, 0) rotate(0deg)' 
+      },
+      { 
+        transform: `translate(${Math.cos(angle) * distance}px, ${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)` 
+      }
+    ], {
+      duration: duration * 1000,
+      easing: 'cubic-bezier(0.1, 0.8, 0.1, 1)'
+    }).onfinish = () => confetti.remove();
+  }
+}
+
+// ===== الأصوات =====
+function playSound(type) {
+  // في تطبيق حقيقي، ستضيف ملفات صوتية هنا
+  const sounds = {
+    start: [800, 600, 1000],
+    success: [1000, 1200, 800, 600],
+    error: [300, 200, 300],
+    victory: [800, 1000, 1200, 1000, 800, 600, 800, 1000]
+  };
+  
+  if (sounds[type]) {
+    try {
+      const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      sounds[type].forEach((freq, i) => {
+        setTimeout(() => {
+          const oscillator = audioContext.createOscillator();
+          const gainNode = audioContext.createGain();
+          
+          oscillator.connect(gainNode);
+          gainNode.connect(audioContext.destination);
+          
+          oscillator.frequency.value = freq;
+          oscillator.type = 'sine';
+          
+          gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+          gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+          
+          oscillator.start(audioContext.currentTime);
+          oscillator.stop(audioContext.currentTime + 0.2);
+        }, i * 100);
+      });
+    } catch (e) {
+      console.log("Audio not supported");
+    }
+  }
+}
+
+// ===== خلفية المصفوفة المتقدمة =====
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+const chars = "アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトホモヨョロヲゴゾドボポヴッン0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const charArray = chars.split("");
+const fontSize = 18;
+const columns = Math.floor(width / fontSize);
+const drops = Array(columns).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = "rgba(10, 10, 25, 0.05)";
+  ctx.fillRect(0, 0, width, height);
+  
+  ctx.fillStyle = "#00ffcc";
+  ctx.font = `${fontSize}px monospace`;
+  
+  for (let i = 0; i < drops.length; i++) {
+    const text = charArray[Math.floor(Math.random() * charArray.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+    
+    if (drops[i] * fontSize > height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    
+    drops[i]++;
+  }
+}
+
+function matrixAnimation() {
+  drawMatrix();
+  requestAnimationFrame(matrixAnimation);
+}
+
+// ===== تهيئة الصفحة =====
+window.addEventListener("load", () => {
+  // بدء خلفية المصفوفة
+  matrixAnimation();
+  
+  // إعداد إدخال كلمة السر
+  document.getElementById("password").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") checkPassword();
+  });
+  
+  // إعداد إدخال الإجابة
+  document.getElementById("answer").addEventListener("keypress", (e) => {
+    if (e.key === "Enter" && gameActive) checkAnswer();
+  });
+  
+  // ضبط حجم Canvas عند تغيير حجم النافذة
+  window.addEventListener("resize", () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+  
+  // إظهار رسالة ترحيب
+  setTimeout(() => {
+    showNotification("مرحباً!", "أدخل كلمة المرور للوصول إلى Protocol X Elite");
+  }, 1000);
+});
+</script>
+</body>
+</html>
